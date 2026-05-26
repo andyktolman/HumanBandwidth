@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Human Bandwidth — Caring about the present. Being real. Embracing the silence in this loud world." />
+<title>Human Bandwidth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@400;500&family=Newsreader:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ink: #1a1714;
+    --paper: #f5f0e8;
+    --paper2: #ede7d8;
+    --paper3: #e3dcc9;
+    --accent: #c4421a;
+    --accent2: #2a4a6b;
+    --muted: #7a6e5f;
+    --rule: #c8bfaa;
+    --font-head: 'Playfair Display', serif;
+    --font-body: 'Newsreader', serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* GRAIN OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: .045;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0 2rem;
+    display: flex;
+    align-items: stretch;
+    border-bottom: 3px solid var(--accent);
+  }
+
+  .nav-brand {
+    font-family: var(--font-head);
+    font-size: 1.05rem;
+    font-weight: 900;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    padding: 1rem 1.5rem 1rem 0;
+    border-right: 1px solid rgba(245,240,232,.15);
+    margin-right: 1.5rem;
+    cursor: pointer;
+    color: var(--paper);
+    white-space: nowrap;
+    font-style: italic;
+    background: none;
+    border-top: none;
+    border-bottom: none;
+    border-left: none;
+  }
+
+  .nav-brand span { color: var(--accent); font-style: normal; }
+
+  .nav-links {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    flex: 1;
+    flex-wrap: wrap;
+  }
+
+  .nav-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-link {
+    font-family: var(--font-mono);
+    font-size: .72rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,.75);
+    padding: .85rem 1rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color .15s;
+    border: none;
+    background: none;
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+  }
+
+  .nav-link:hover, .nav-link.active { color: var(--paper); }
+
+  .nav-link .arrow {
+    font-size: .6rem;
+    transition: transform .15s;
+    display: inline-block;
+  }
+
+  .nav-item:hover .arrow { transform: rotate(180deg); }
+
+  .dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: var(--ink);
+    border: 1px solid rgba(245,240,232,.2);
+    border-top: 2px solid var(--accent);
+    min-width: 160px;
+    z-index: 200;
+  }
+
+  .nav-item:hover .dropdown { display: block; }
+
+  .dropdown-item {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: .7rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,.7);
+    padding: .7rem 1.2rem;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(245,240,232,.07);
+    transition: color .15s, background .15s;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+  }
+
+  .dropdown-item:hover {
+    color: var(--paper);
+    background: rgba(196,66,26,.15);
+  }
+
+  .dropdown-item:last-child { border-bottom: none; }
+
+  /* ─── PAGES ─── */
+  .page { display: none; min-height: calc(100vh - 56px); }
+  .page.active { display: block; }
+
+  /* ─── HOME ─── */
+  .home-hero {
+    padding: 5rem 3rem 3rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .home-issue {
+    font-family: var(--font-mono);
+    font-size: .68rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .home-issue::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .home-headline {
+    font-family: var(--font-head);
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 900;
+    line-height: .92;
+    letter-spacing: -.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  .home-headline .ital { font-style: italic; color: var(--accent); }
+
+  .home-subhead {
+    font-family: var(--font-head);
+    font-size: 1.3rem;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.5;
+    margin-bottom: 2.5rem;
+  }
+
+  .home-rule {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .home-rule::before, .home-rule::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .home-rule-text {
+    font-family: var(--font-mono);
+    font-size: .65rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .home-body {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 3rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 3rem 5rem;
+  }
+
+  @media (max-width: 720px) {
+    .home-body { grid-template-columns: 1fr; padding: 0 1.5rem 3rem; }
+    .home-hero { padding: 3rem 1.5rem 2rem; }
+    nav { padding: 0 1rem; }
+    .nav-brand { font-size: .9rem; padding-right: 1rem; margin-right: 1rem; }
+    .about-grid { grid-template-columns: 1fr; padding: 1.5rem; }
+    .store-grid, .content-area, .resume-section { padding-left: 1.5rem; padding-right: 1.5rem; }
+  }
+
+  .home-main p {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    margin-bottom: 1.4rem;
+    color: var(--ink);
+  }
+
+  .home-main p:first-of-type::first-letter {
+    font-family: var(--font-head);
+    font-size: 4rem;
+    font-weight: 900;
+    float: left;
+    line-height: .8;
+    margin: .1rem .5rem 0 0;
+    color: var(--accent);
+  }
+
+  .home-sidebar {
+    border-left: 3px solid var(--ink);
+    padding-left: 1.5rem;
+  }
+
+  .sidebar-block { margin-bottom: 2.5rem; }
+
+  .sidebar-label {
+    font-family: var(--font-mono);
+    font-size: .62rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: .7rem;
+    padding-bottom: .4rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .sidebar-text { font-size: .9rem; line-height: 1.65; color: var(--ink); }
+
+  .sidebar-text a {
+    color: var(--ink);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .manifesto-quote {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 1.5rem 1.8rem;
+    margin: 2rem 0;
+    position: relative;
+    font-family: var(--font-head);
+    font-size: 1.15rem;
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  .manifesto-quote::before {
+    content: '\201C';
+    font-size: 4rem;
+    line-height: .3;
+    position: absolute;
+    top: 1.2rem;
+    left: .8rem;
+    color: var(--accent);
+    font-family: var(--font-head);
+  }
+
+  .manifesto-quote p { padding-left: 1.5rem; }
+
+  /* ─── SECTION HEADER ─── */
+  .section-header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 3rem 3rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .section-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: repeating-linear-gradient(90deg, var(--accent) 0, var(--accent) 8px, transparent 8px, transparent 16px);
+  }
+
+  .section-eyebrow {
+    font-family: var(--font-mono);
+    font-size: .65rem;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,.5);
+    margin-bottom: .75rem;
+  }
+
+  .section-title {
+    font-family: var(--font-head);
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 900;
+    font-style: italic;
+    line-height: .95;
+  }
+
+  .section-title span { color: var(--accent); }
+
+  /* ─── CONTENT AREA ─── */
+  .content-area { max-width: 900px; margin: 0 auto; padding: 3rem; }
+  .content-col { max-width: 620px; }
+
+  .content-p { font-size: 1rem; line-height: 1.8; color: var(--ink); margin-bottom: 1.2rem; }
+
+  .content-h2 {
+    font-family: var(--font-head);
+    font-size: 1.6rem;
+    font-weight: 700;
+    font-style: italic;
+    margin: 2.5rem 0 1rem;
+    padding-bottom: .5rem;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .content-h3 {
+    font-family: var(--font-mono);
+    font-size: .7rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 1.5rem 0 .75rem;
+  }
+
+  /* ─── TRACK LIST ─── */
+  .track-list { margin: 2rem 0; }
+
+  .track-item {
+    display: flex;
+    align-items: baseline;
+    gap: .75rem;
+    padding: .9rem 0;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--font-mono);
+    font-size: .8rem;
+  }
+
+  .track-num { color: var(--muted); min-width: 1.5rem; }
+  .track-title { color: var(--ink); font-weight: 500; flex: 1; }
+  .track-meta { color: var(--muted); font-size: .72rem; }
+
+  .status-pill {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: .6rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: .25rem .65rem;
+    border: 1px solid;
+    border-radius: 0;
+  }
+
+  .status-pill.wip  { border-color: var(--accent);  color: var(--accent); }
+  .status-pill.out  { border-color: var(--accent2); color: var(--accent2); }
+  .status-pill.soon { border-color: var(--muted);   color: var(--muted); }
+
+  /* ─── VIDEO CARDS ─── */
+  .video-card {
+    border: 1px solid var(--rule);
+    padding: 1.5rem;
+    margin-bottom: 1.2rem;
+    background: var(--paper2);
+    position: relative;
+  }
+
+  .video-card::before {
+    content: '▶';
+    position: absolute;
+    right: 1.5rem;
+    top: 1.5rem;
+    font-size: 1.2rem;
+    color: var(--accent);
+  }
+
+  .video-card-title { font-family: var(--font-head); font-size: 1.05rem; font-weight: 700; margin-bottom: .35rem; }
+  .video-card-desc  { font-size: .88rem; color: var(--muted); line-height: 1.5; }
+
+  /* ─── WRITING ─── */
+  .writing-excerpt {
+    padding: 1.5rem;
+    border-left: 4px solid var(--accent);
+    margin: 1.5rem 0;
+    background: var(--paper2);
+  }
+
+  .writing-excerpt-title { font-family: var(--font-head); font-size: 1.1rem; font-weight: 700; font-style: italic; margin-bottom: .4rem; }
+  .writing-excerpt-sub   { font-family: var(--font-mono); font-size: .65rem; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); margin-bottom: .75rem; }
+  .writing-excerpt-body  { font-size: .92rem; line-height: 1.7; color: var(--ink); }
+
+  /* ─── RESEARCH ─── */
+  .paper-card {
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--accent);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    background: var(--paper);
+  }
+
+  .paper-meta { font-family: var(--font-mono); font-size: .65rem; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); margin-bottom: .6rem; }
+  .paper-title { font-family: var(--font-head); font-size: 1.4rem; font-weight: 700; font-style: italic; line-height: 1.2; margin-bottom: .8rem; }
+  .paper-abstract { font-size: .92rem; line-height: 1.75; color: #3a322a; margin-bottom: 1.2rem; }
+
+  .paper-tags { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+  .paper-tag {
+    font-family: var(--font-mono);
+    font-size: .6rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: .2rem .7rem;
+    border: 1px solid var(--rule);
+    color: var(--muted);
+  }
+
+  /* ─── ABOUT ─── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 3rem;
+  }
+
+  .about-bio { font-size: 1rem; line-height: 1.85; }
+  .about-bio p { margin-bottom: 1.2rem; }
+
+  .about-bio p:first-of-type::first-letter {
+    font-family: var(--font-head);
+    font-size: 3.5rem;
+    font-weight: 900;
+    float: left;
+    line-height: .85;
+    margin: .1rem .4rem 0 0;
+    color: var(--accent);
+  }
+
+  /* ─── RESUME ─── */
+  .resume-section { padding: 0 3rem 4rem; max-width: 1000px; margin: 0 auto; }
+
+  .resume-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2.5rem 0 1.5rem;
+  }
+
+  .resume-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .resume-divider-text {
+    font-family: var(--font-mono);
+    font-size: .65rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .job { padding: 1.5rem 0; border-bottom: 1px solid var(--rule); }
+  .job:last-child { border-bottom: none; }
+
+  .job-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: .2rem; gap: 1rem; }
+  .job-title   { font-family: var(--font-head); font-size: 1.1rem; font-weight: 700; font-style: italic; }
+  .job-dates   { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .08em; color: var(--muted); white-space: nowrap; }
+  .job-org     { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent2); margin-bottom: .6rem; }
+  .job-desc    { font-size: .9rem; line-height: 1.7; color: #3a322a; }
+
+  /* ─── STORE ─── */
+  .store-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem;
+    padding: 3rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .store-item {
+    border: 1px solid var(--rule);
+    background: var(--paper2);
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .store-item-badge {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: .58rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    padding: .3rem .9rem;
+    white-space: nowrap;
+  }
+
+  .store-item-img   { font-size: 4rem; margin: 1.5rem 0; display: block; }
+  .store-item-name  { font-family: var(--font-head); font-size: 1.2rem; font-weight: 700; margin-bottom: .3rem; }
+  .store-item-desc  { font-size: .85rem; color: var(--muted); margin-bottom: 1.2rem; line-height: 1.5; }
+
+  .store-btn {
+    font-family: var(--font-mono);
+    font-size: .65rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    padding: .65rem 1.5rem;
+    border: 1px solid var(--ink);
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background .15s, color .15s;
+  }
+
+  .store-btn:hover { background: var(--ink); color: var(--paper); }
+  .store-coming    { opacity: .6; }
+
+  /* ─── CALLOUT ─── */
+  .callout-box {
+    background: var(--paper3);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent2);
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0;
+  }
+
+  .callout-label {
+    font-family: var(--font-mono);
+    font-size: .6rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: .5rem;
+  }
+
+  .callout-body { font-size: .9rem; line-height: 1.65; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 2rem 3rem;
+    font-family: var(--font-mono);
+    font-size: .65rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    border-top: 3px solid var(--accent);
+  }
+
+  footer .footer-muted { color: rgba(245,240,232,.4); }
+
+  .footer-brand {
+    color: var(--paper);
+    font-style: italic;
+    font-family: var(--font-head);
+    font-size: .95rem;
+    font-weight: 700;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  /* ─── NAV ACTIVE STATE ─── */
+  .nav-link.active-page { color: var(--paper); border-bottom: 2px solid var(--accent); }
+
+  /* ─── QUICK LINK ─── */
+  .ql { cursor: pointer; text-decoration: underline; font-size: .9rem; display: block; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav>
+  <button class="nav-brand" onclick="showPage('home')">Human<span>&amp;</span>Bandwidth</button>
+  <div class="nav-links">
+    <div class="nav-item">
+      <button class="nav-link" onclick="showPage('home')">Home</button>
+    </div>
+    <div class="nav-item">
+      <button class="nav-link">Creative <span class="arrow">▾</span></button>
+      <div class="dropdown">
+        <button class="dropdown-item" onclick="showPage('music')">Music</button>
+        <button class="dropdown-item" onclick="showPage('video')">Video</button>
+        <button class="dropdown-item" onclick="showPage('writing')">Writing</button>
+      </div>
+    </div>
+    <div class="nav-item">
+      <button class="nav-link" onclick="showPage('research')">Research</button>
+    </div>
+    <div class="nav-item">
+      <button class="nav-link" onclick="showPage('about')">About</button>
+    </div>
+    <div class="nav-item">
+      <button class="nav-link" onclick="showPage('store')">Store</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════ HOME ═══════════ -->
+<div id="page-home" class="page active">
+  <div class="home-hero">
+    <div class="home-issue">Vol. I &nbsp;·&nbsp; Est. 2024 &nbsp;·&nbsp; Los Angeles, CA</div>
+    <h1 class="home-headline">
+      Human<br>
+      <span class="ital">Band</span><br>
+      width.
+    </h1>
+    <p class="home-subhead">Caring about the present. Being real. Embracing the silence in this loud world.</p>
+    <div class="home-rule"><span class="home-rule-text">Mission Statement</span></div>
+  </div>
+
+  <div class="home-body">
+    <div class="home-main">
+      <p>We are living in an age of infinite noise. Every platform competes for a fraction of your attention. Every scroll is a transaction. We have mistaken output for meaning, visibility for value, and performance for presence.</p>
+      <p>Human Bandwidth is a rejection of that. It is a commitment to the full bandwidth of what it means to be human — the creative work that takes years, the research that asks uncomfortable questions, the music that lives in the space between words, the stories that refuse to be finished yet.</p>
+      <div class="manifesto-quote">
+        <p>The silence isn't empty. It's where everything real is happening. We just stopped listening.</p>
+      </div>
+      <p>This is a one-stop home for the work of Andy Wiederhold — event operations professional, MBA, writer, musician, and person who believes that how we show up for each other matters more than how we appear to each other.</p>
+      <p>Explore the creative work. Read the research. Look at the resume if you're hiring. And if none of that interests you — sit with the silence for a minute. It's worth it.</p>
+    </div>
+
+    <div class="home-sidebar">
+      <div class="sidebar-block">
+        <div class="sidebar-label">What is Human Bandwidth?</div>
+        <div class="sidebar-text">A personal platform for creative work, published research, and professional identity. Built for the long game.</div>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-label">Currently Working On</div>
+        <div class="sidebar-text"><em>Unmoored Hearts</em> — a multi-book fantasy series and concept album<br><br>Research on DEI reform and the live music industry</div>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-label">Based In</div>
+        <div class="sidebar-text">Los Angeles, CA<br><span style="font-size:.85em;color:var(--muted);">La Mirada · Intuit Dome · SoFi Stadium</span></div>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-label">Quick Nav</div>
+        <div class="sidebar-text" style="display:flex;flex-direction:column;gap:.4rem;">
+          <span class="ql" onclick="showPage('music')">→ Music</span>
+          <span class="ql" onclick="showPage('research')">→ Research</span>
+          <span class="ql" onclick="showPage('about')">→ About &amp; Resume</span>
+          <span class="ql" onclick="showPage('store')">→ Store</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ MUSIC ═══════════ -->
+<div id="page-music" class="page">
+  <div class="section-header">
+    <div class="section-eyebrow">Creative / Music</div>
+    <h2 class="section-title">The <span>Sound</span><br>of Stillway</h2>
+  </div>
+  <div class="content-area">
+    <div class="content-col">
+      <p class="content-p">Music is where Human Bandwidth started — in the space between words, in the kind of sound that asks you to sit still. Influenced by Jon Bellion, Bon Iver, and Novo Amor. Quiet where it needs to be. Full where it has to be.</p>
+
+      <h2 class="content-h2">Unmoored Hearts — Book I Concept Album</h2>
+      <p class="content-p">A companion album to the first book of the <em>Unmoored Hearts</em> fantasy series, set in the fictional town of Stillway. Three songs in progress. More to come.</p>
+
+      <h3 class="content-h3">Tracks</h3>
+      <div class="track-list">
+        <div class="track-item">
+          <span class="track-num">01</span>
+          <span class="track-title">Stillway (Opening Theme)</span>
+          <span class="track-meta"><span class="status-pill wip">In Progress</span></span>
+        </div>
+        <div class="track-item">
+          <span class="track-num">02</span>
+          <span class="track-title">The Weight of a Name</span>
+          <span class="track-meta"><span class="status-pill wip">In Progress</span></span>
+        </div>
+        <div class="track-item">
+          <span class="track-num">03</span>
+          <span class="track-title">Unmoored</span>
+          <span class="track-meta"><span class="status-pill wip">In Progress</span></span>
+        </div>
+        <div class="track-item">
+          <span class="track-num">04</span>
+          <span class="track-title">TBD</span>
+          <span class="track-meta"><span class="status-pill soon">Coming</span></span>
+        </div>
+      </div>
+
+      <div class="callout-box">
+        <div class="callout-label">Background</div>
+        <div class="callout-body">Andy's background in music marketing includes work with PG Records and FB Collective. The Human Bandwidth sound is built on a Bon Iver / Novo Amor / quiet Kingdom Hearts OST aesthetic — atmospheric, lyrical, unhurried.</div>
+      </div>
+
+      <h2 class="content-h2">Other Music</h2>
+      <p class="content-p">Additional music projects and singles will be listed here as they are released. Streaming links, lyrics, and liner notes to follow.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ VIDEO ═══════════ -->
+<div id="page-video" class="page">
+  <div class="section-header">
+    <div class="section-eyebrow">Creative / Video</div>
+    <h2 class="section-title">Moving<br><span>Pictures</span></h2>
+  </div>
+  <div class="content-area">
+    <div class="content-col">
+      <p class="content-p">A Cinema &amp; Media Arts graduate with a background in entertainment business. Video work spans documentary-style storytelling, event coverage, and creative short-form content.</p>
+
+      <h2 class="content-h2">In Production</h2>
+
+      <div class="video-card">
+        <div class="video-card-title">Human Bandwidth — Series Pilot</div>
+        <div class="video-card-desc">A short documentary-style series exploring what it means to be present in a world designed for distraction. Format TBD. In early development.</div>
+        <div style="margin-top:.75rem"><span class="status-pill wip">In Development</span></div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-card-title">Unmoored Hearts — Visual Companion</div>
+        <div class="video-card-desc">Concept art, motion graphics, and ambient video tied to the Book I concept album and world of Stillway.</div>
+        <div style="margin-top:.75rem"><span class="status-pill wip">In Development</span></div>
+      </div>
+
+      <h2 class="content-h2">Archive</h2>
+      <p class="content-p">Past work, event coverage, and short-form content will be catalogued here. Links to come.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ WRITING ═══════════ -->
+<div id="page-writing" class="page">
+  <div class="section-header">
+    <div class="section-eyebrow">Creative / Writing</div>
+    <h2 class="section-title">Unmoored<br><span>Hearts</span></h2>
+  </div>
+  <div class="content-area">
+    <div class="content-col">
+      <p class="content-p">Fiction that lives in the space between genre and feeling. <em>Unmoored Hearts</em> is a multi-book fantasy series in active development — a world built on the quiet insistence that who you are matters more than what you do.</p>
+
+      <h2 class="content-h2">The Series</h2>
+      <p class="content-p"><em>Unmoored Hearts</em> is set in a world where belonging is the rarest currency and identity is constantly under negotiation. Book I takes place in the town of Stillway — a place that holds more history than it lets on, and more grief than it shows.</p>
+
+      <div class="writing-excerpt">
+        <div class="writing-excerpt-title">Stillway</div>
+        <div class="writing-excerpt-sub">Book I — In Progress</div>
+        <div class="writing-excerpt-body">There are towns that remember everything and say nothing. Stillway was one of them. The kind of place where the silence had weight, and you learned quickly not to mistake it for peace.</div>
+      </div>
+
+      <h3 class="content-h3">Series Status</h3>
+      <div class="track-list">
+        <div class="track-item"><span class="track-num">I</span><span class="track-title">Stillway</span><span class="track-meta"><span class="status-pill wip">Drafting</span></span></div>
+        <div class="track-item"><span class="track-num">II</span><span class="track-title">Untitled Book II</span><span class="track-meta"><span class="status-pill soon">Outlined</span></span></div>
+        <div class="track-item"><span class="track-num">III+</span><span class="track-title">The Rest of the Series</span><span class="track-meta"><span class="status-pill soon">Conceptual</span></span></div>
+      </div>
+
+      <h2 class="content-h2">Essays &amp; Other Writing</h2>
+      <p class="content-p">Personal essays and longer-form non-fiction will be published here. Topics include live events, identity, education, and the spaces between all of it. See also the <span style="cursor:pointer;text-decoration:underline;" onclick="showPage('research')">Research section</span> for published academic work.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ RESEARCH ═══════════ -->
+<div id="page-research" class="page">
+  <div class="section-header">
+    <div class="section-eyebrow">Research &amp; Published Works</div>
+    <h2 class="section-title">The Work<br>Behind<br><span>the Work</span></h2>
+  </div>
+  <div class="content-area" style="max-width:860px;">
+    <p class="content-p" style="margin-bottom:2rem;">Academic and public-facing research on the systems we build, the stories we tell ourselves, and the people we overlook in the telling.</p>
+
+    <div class="paper-card">
+      <div class="paper-meta">Research Paper · Business &amp; Entertainment Law · 2024</div>
+      <div class="paper-title">Monopoly by Any Other Name: Live Nation, Ticketmaster, and the Capture of the Live Music Industry</div>
+      <div class="paper-abstract">An examination of how Live Nation Entertainment — through its 2010 merger with Ticketmaster — consolidated control over venue ownership, artist management, and ticketing into a single vertically integrated entity, and what that means for artists, fans, and the future of live music as a public cultural good.</div>
+      <div class="paper-tags">
+        <span class="paper-tag">Antitrust</span>
+        <span class="paper-tag">Live Music</span>
+        <span class="paper-tag">Ticketmaster</span>
+        <span class="paper-tag">Market Structure</span>
+        <span class="paper-tag">Entertainment Law</span>
+      </div>
+      <div style="margin-top:1.2rem"><span class="status-pill out">Published</span></div>
+    </div>
+
+    <div class="paper-card">
+      <div class="paper-meta">Essay / Research Paper · DEI · Identity Studies · 2024–2025</div>
+      <div class="paper-title">Books No One Wants to Read: Cover Judgments, the Failure of DEI, and What Belonging Should Actually Look Like</div>
+      <div class="paper-abstract">We are all books with stories no one has read — judged by covers that were never our choice. This paper interrogates the structural failures of diversity, equity, and inclusion initiatives as they are currently practiced, arguing that most DEI frameworks optimize for optics over outcomes and mistake representation for belonging. Drawing on organizational behavior, identity theory, and personal observation, it offers a reframe: what would it look like to build cultures that actually read the book?</div>
+      <div class="paper-tags">
+        <span class="paper-tag">DEI</span>
+        <span class="paper-tag">Identity</span>
+        <span class="paper-tag">Organizational Culture</span>
+        <span class="paper-tag">Belonging</span>
+        <span class="paper-tag">Equity</span>
+      </div>
+      <div style="margin-top:1.2rem"><span class="status-pill wip">In Progress</span></div>
+    </div>
+
+    <div class="callout-box">
+      <div class="callout-label">More Work Coming</div>
+      <div class="callout-body">Additional research from the dual MBA program (FIU / Real Madrid Universidad Europea) will be added as it is cleared for publication. Topics include sports management, organizational learning, and international business strategy.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ ABOUT ═══════════ -->
+<div id="page-about" class="page">
+  <div class="section-header">
+    <div class="section-eyebrow">About</div>
+    <h2 class="section-title">Andy<br><span>Wiederhold</span></h2>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-bio">
+      <p>I grew up in Boise, Idaho believing that the best things in life were worth being slow about. That hasn't changed. What has changed is almost everything else.</p>
+      <p>I work in live events — the kind where 70,000 people show up and something real happens. I've done it at SoFi Stadium, at Intuit Dome, and at enough large venues in between to know that the best part is never the spectacle. It's always the person next to you.</p>
+      <p>I have a dual MBA in Sports Management from FIU and Real Madrid Universidad Europea, and a B.A. in Cinema &amp; Media Arts from Biola University. I believe in education the way I believe in good architecture — it should be built to last and beautiful enough that people want to be inside it.</p>
+      <p>Human Bandwidth is my attempt to build something that outlasts the noise. Music, writing, research, and the ongoing project of figuring out what it means to actually be present.</p>
+      <p>I'm based in Los Angeles. I'm tall. I drive too much and think too much and write about both of those things. I'm still looking for the right city.</p>
+    </div>
+
+    <div>
+      <div class="sidebar-block" style="border-left:3px solid var(--ink);padding-left:1.5rem;">
+        <div class="sidebar-label">Education</div>
+        <div class="sidebar-text">
+          <strong>Dual MBA — Sports Management</strong><br>
+          <span style="font-size:.85em;color:var(--muted);">FIU Chapman · Real Madrid Univ. Europea · 2026</span><br><br>
+          <strong>B.A. Cinema &amp; Media Arts</strong><br>
+          <span style="font-size:.85em;color:var(--muted);">Biola University · Entertainment Business · 2022</span>
+        </div>
+      </div>
+      <div class="sidebar-block" style="border-left:3px solid var(--ink);padding-left:1.5rem;margin-top:1.5rem;">
+        <div class="sidebar-label">Currently</div>
+        <div class="sidebar-text">
+          Team Leader, Fan Experience<br><em>LA Clippers / Intuit Dome</em><br><br>
+          Zone Leader, Guest Experience<br><em>SoFi Stadium &amp; Hollywood Park</em><br><br>
+          Director of Operations &amp; Learning Strategy<br><em>Set2Teach</em>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="resume-section">
+    <div class="resume-divider"><span class="resume-divider-text">Resume — Experience</span></div>
+
+    <div class="job">
+      <div class="job-header"><div class="job-title">Team Leader, Fan Experience</div><div class="job-dates">2024 – Present</div></div>
+      <div class="job-org">LA Clippers · Intuit Dome · Inglewood, CA</div>
+      <div class="job-desc">Lead guest experience operations at Intuit Dome, overseeing staff performance, fan-facing service delivery, and real-time operational decision-making during live events for the NBA's LA Clippers.</div>
+    </div>
+
+    <div class="job">
+      <div class="job-header"><div class="job-title">Zone Leader, Guest Experience</div><div class="job-dates">2022 – Present</div></div>
+      <div class="job-org">SoFi Stadium &amp; Hollywood Park · Inglewood, CA</div>
+      <div class="job-desc">Zone-level operations leadership for one of the country's premier sports and entertainment venues. Responsible for staff coordination, guest services, and event-day protocols across large-scale NFL, concert, and special events.</div>
+    </div>
+
+    <div class="job">
+      <div class="job-header"><div class="job-title">Director of Operations &amp; Learning Strategy</div><div class="job-dates">2021 – Present</div></div>
+      <div class="job-org">Set2Teach · Remote</div>
+      <div class="job-desc">Administrative and strategic leadership for a professional development company. Responsibilities include operational infrastructure, curriculum strategy, and long-term platform development including B2B SaaS expansion research.</div>
+    </div>
+
+    <div class="resume-divider"><span class="resume-divider-text">Education</span></div>
+
+    <div class="job">
+      <div class="job-header"><div class="job-title">Dual MBA — Sports Management</div><div class="job-dates">2024 – 2026</div></div>
+      <div class="job-org">Florida International University Chapman Graduate School · Real Madrid Universidad Europea</div>
+      <div class="job-desc">Dual-institution MBA with a concentration in Sports Management. International cohort program combining FIU's business curriculum with Real Madrid's global sports brand and management infrastructure. Graduated March 2026.</div>
+    </div>
+
+    <div class="job">
+      <div class="job-header"><div class="job-title">B.A. Cinema &amp; Media Arts — Entertainment Business</div><div class="job-dates">2018 – 2022</div></div>
+      <div class="job-org">Biola University · La Mirada, CA</div>
+      <div class="job-desc">Undergraduate degree with a focus on the business side of entertainment media. Coursework spanned film production, media marketing, and industry studies.</div>
+    </div>
+
+    <div class="resume-divider"><span class="resume-divider-text">Additional</span></div>
+
+    <div class="job">
+      <div class="job-header"><div class="job-title">Music Marketing</div><div class="job-dates">2020 – 2022</div></div>
+      <div class="job-org">PG Records · FB Collective</div>
+      <div class="job-desc">Music marketing work across independent label and collective contexts. Artist development support, campaign coordination, and digital content strategy.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ STORE ═══════════ -->
+<div id="page-store" class="page">
+  <div class="section-header">
+    <div class="section-eyebrow">Store</div>
+    <h2 class="section-title">Wear the<br><span>Bandwidth</span></h2>
+  </div>
+
+  <div class="content-area" style="text-align:center;padding-bottom:1rem;">
+    <p class="content-p" style="max-width:520px;margin:0 auto 2rem;">Physical goods for people who believe the real ones still read the liner notes. Limited runs. No drops, no hype — just the thing itself.</p>
+    <div style="display:inline-block;background:var(--ink);color:var(--paper);font-family:var(--font-mono);font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;padding:.5rem 1.5rem;margin-bottom:2.5rem;">Store Coming Soon</div>
+  </div>
+
+  <div class="store-grid">
+    <div class="store-item store-coming">
+      <div class="store-item-badge">Coming Soon</div>
+      <span class="store-item-img">👕</span>
+      <div class="store-item-name">HB Tee</div>
+      <div class="store-item-desc">Classic heavyweight tee. Human Bandwidth wordmark. The kind of shirt you keep.</div>
+      <button class="store-btn">Notify Me</button>
+    </div>
+    <div class="store-item store-coming">
+      <div class="store-item-badge">Coming Soon</div>
+      <span class="store-item-img">🧢</span>
+      <div class="store-item-name">HB Cap</div>
+      <div class="store-item-desc">6-panel structured cap. Embroidered logo. For the quiet ones in the back.</div>
+      <button class="store-btn">Notify Me</button>
+    </div>
+    <div class="store-item store-coming">
+      <div class="store-item-badge">Coming Soon</div>
+      <span class="store-item-img">📖</span>
+      <div class="store-item-name">Zine Vol. I</div>
+      <div class="store-item-desc">Print edition of selected essays and writing from Human Bandwidth. Hand-numbered.</div>
+      <button class="store-btn">Notify Me</button>
+    </div>
+  </div>
+
+  <div style="text-align:center;padding:1rem 3rem 3rem;">
+    <p style="font-family:var(--font-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);">All products designed and fulfilled in-house. Full store TBD.</p>
+  </div>
+</div>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <span class="footer-brand">Human Bandwidth</span>
+  <span class="footer-muted">© 2025 Andy Wiederhold · Los Angeles, CA</span>
+  <span class="footer-muted">Est. 2024</span>
+</footer>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const el = document.getElementById('page-' + id);
+    if (el) { el.classList.add('active'); window.scrollTo(0, 0); }
+  }
+</script>
+
+</body>
+</html>
